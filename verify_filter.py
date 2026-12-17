@@ -1,15 +1,15 @@
 from bs4 import BeautifulSoup
-import requests
 from datetime import datetime, timedelta
 
 
-def extract_observation_dates(url):
-    website = requests.get(url)
-    soup = BeautifulSoup(website.text, 'html.parser')
-
+def extract_observation_dates(file_path):
+    with open(file_path, encoding='utf-8') as f:
+        soup = BeautifulSoup(f, 'html.parser')
     result = {}
+    nb = 0
 
     for li in soup.find_all('li', class_='BirdList-list-list-item'):
+        nb += 1
         time_tag = li.find('time')
         if time_tag and time_tag.has_attr('datetime'):
             is_exotic = li.find('svg', class_='Icon--exoticEscapee') is not None
@@ -24,6 +24,9 @@ def extract_observation_dates(url):
                 last_seen=datetime.strptime(time_tag['datetime'], '%Y-%m-%d %H:%M'),
                 birder=birder, 
                 has_pictures=has_pictures)
+    if nb == 0:
+        print(soup)
+        raise KeyError('There is no data')
 
     return result
 
@@ -59,10 +62,9 @@ def extract_species_counts(file_path, region_data):
     
  
 # Usage
-file1 = 'chimbo'
-region = 'EC-H'
+file1 = 'azuay'
 
-region_data = extract_observation_dates(f'https://ebird.org/region/{region}/bird-list')
+region_data = extract_observation_dates(f'files/{file1}_list_dic_2026.html')
 region_counts = extract_species_counts(f'files/{file1}_filter.html', region_data)
 
 sorted_data = dict(sorted(
@@ -75,6 +77,8 @@ for name, info in sorted_data.items():
     if info['value'] == 0 and 'last_seen' in info:
         print(f"{name}: {info}")
     elif info['value'] > 0 and 'last_seen' not in info:
+        if 'sp.' in name:
+            continue
         print(f"{name}: {info}")
     elif 'last_seen' in info and info['last_seen'] < datetime.now() - timedelta(days=1000):
         print(f"NEED A CHECK : {name}: {info}")

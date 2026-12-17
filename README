@@ -2,9 +2,9 @@
 GET YEARLY CUENCA BIRD LIST
 __________
 make cuenca_birds
-make bird_list_ecuador &> species.csv
 
 # Check the current list of Azuay birds
+https://ebird.org/region/EC-A/bird-list?rank=lrec save as "files/azuay_list_month_year.html"
 make diff_azuay_list
 
 ___________________
@@ -14,8 +14,13 @@ make diff_filters
 # To verify the Chimbo filter is working well:
 make verify_filter
 
-To get the infos:
-https://review.ebird.org/admin/viewFilter.htm?checklistID=CL24828 => Save as active_filter.html
-https://review.ebird.org/admin/viewFilter.htm?checklistID=CL34436 => Save as chimbo_filter.html
 
+git checkout 62c2e60 files/canar_filter.html
+git mv files/canar_filter.html files/canar_junio2026_filter.html
+
+git checkout c7de921 files/chimbo_filter.html
+git mv files/chimbo_filter.html files/chimbo_agosto2026_filter.html
+
+git checkout e314036 azuay_filter.html
+git mv azuay_filter.html files/azuay_jan2026_filter.html
 __________

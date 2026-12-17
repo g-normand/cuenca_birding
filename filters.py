@@ -23,8 +23,9 @@ def extract_species_counts(file_path):
 
 # Usage
 file1 = 'active'
-file2 = 'chimbo'
-
+file2 = 'canar_junio2026'
+file2 = 'chimbo_agosto2026'
+file2 = 'azuay_jan2026'
 
 active_counts = extract_species_counts(f'files/{file1}_filter.html')
 region_counts = extract_species_counts(f'files/{file2}_filter.html')

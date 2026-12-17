@@ -38,5 +38,3 @@ verify_filter:
 cuenca_birds:
 	$(VENV) && python3 cuenca_birds.py
 
-bird_list_ecuador:
-	$(VENV) && python3 bird_list_ecuador.py

@@ -8,8 +8,9 @@ def extract_observation_dates(list_urls):
     for url in list_urls:
         website = requests.get(f'{url}?yr=cur&hs_sortBy=taxon_order&hs_o=asc')   
         soup = BeautifulSoup(website.text, 'html.parser')
-        
+        nb = 0
         for li in soup.find_all('li', class_='BirdList-list-list-item'):
+            nb += 1
             time_tag = li.find('time')
             if time_tag and time_tag.has_attr('datetime'):
                 is_exotic = li.find('svg', class_='Icon--exoticEscapee') is not None
@@ -26,6 +27,9 @@ def extract_observation_dates(list_urls):
                     english_name=english_name,
                     last_seen=datetime.strptime(time_tag['datetime'], '%Y-%m-%d %H:%M'),
                     birder=birder)
+        if nb == 0:
+            print(soup)
+            raise KeyError('There is no data')
 
     return result
 
